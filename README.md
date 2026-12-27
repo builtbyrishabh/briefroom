@@ -8,23 +8,33 @@ Use Node.js 22.18+ and pnpm 10.20.0. Run these commands from the repository root
 
 ```sh
 pnpm install --frozen-lockfile
+pnpm install:browser
 pnpm dev
 ```
 
 Open the local URL Vite prints. To launch the desktop version, run `pnpm desktop`. It builds the web package and loads the result in Electron. The first desktop launch may download Electron.
 
-Run `pnpm check` for TypeScript checks, unit tests, and a production web build.
+## Verification and delivery
+
+`pnpm check` runs Biome lint and formatting checks, TypeScript, unit tests, the production build, and smoke tests in Chromium and Electron. The first run downloads Electron if needed. Linux machines without browser libraries can use `pnpm --filter @briefroom/quality exec playwright install --with-deps --only-shell chromium`.
+
+- During development run `pnpm test` for unit tests or `pnpm format` to apply automated fixes.
+- A local install sets up the tracked pre-push hook. It checks a clean snapshot of each outgoing commit tip using the frozen lockfile. Existing custom hooks are preserved. If you already use one, call `.githooks/pre-push` with the push input in your hook.
+- [CI](.github/workflows/ci.yml) repeats the checks on branch pushes and pull requests into main, and checks high or critical dependency advisories. Wait for **Briefroom checks** on the reviewed revision. Client hooks can be bypassed. GitHub branch protection requires a plan that supports private repositories.
+- Successful pushes to main store the tested web build under the commit SHA in Actions for seven days. This does not publish a site or sign a desktop release.
+- [Contributor instructions](AGENTS.md) describe how agents should scope and verify changes.
 
 ## Packages
 
 Every application and library lives in `packages/`. Dependencies between packages use `workspace:*` and package exports.
 
-| Package | Responsibility | Depends on |
-| --- | --- | --- |
-| [core](packages/core) | Read and format a brief | — |
-| [ui](packages/ui) | Editor, styles, local persistence and text export | core |
-| [web](packages/web) | Browser entry point and Vite build | ui |
-| [desktop](packages/desktop) | Electron window running the web build | web |
+| Package                     | Responsibility                                    | Depends on   |
+| --------------------------- | ------------------------------------------------- | ------------ |
+| [core](packages/core)       | Read and format a brief                           | —            |
+| [ui](packages/ui)           | Editor, styles, local persistence and text export | core         |
+| [web](packages/web)         | Browser entry point and Vite build                | ui           |
+| [desktop](packages/desktop) | Electron window running the web build             | web          |
+| [quality](packages/quality) | Client smoke tests and local hook setup           | desktop, web |
 
 The starter supports one local draft per browser profile or desktop installation. Download a text copy to keep it. Web and desktop use separate local storage. There is no backend or agent runtime yet.
 

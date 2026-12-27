@@ -1,5 +1,5 @@
-import { app, BrowserWindow } from 'electron'
 import { createRequire } from 'node:module'
+import { app, BrowserWindow } from 'electron'
 
 const index = createRequire(import.meta.url).resolve('@briefroom/web/index.html')
 
@@ -10,10 +10,10 @@ function createWindow() {
     minWidth: 380,
     minHeight: 500,
     backgroundColor: '#f6f6f1',
-    webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false }
+    webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false },
   })
   window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }))
-  window.webContents.on('will-navigate', event => event.preventDefault())
+  window.webContents.on('will-navigate', (event) => event.preventDefault())
   return window.loadFile(index)
 }
 

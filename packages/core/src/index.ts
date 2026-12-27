@@ -5,9 +5,12 @@ export function readBrief(saved: string | null): Brief {
     try {
       const data: unknown = JSON.parse(saved)
       if (
-        data && typeof data === 'object' &&
-        'title' in data && typeof data.title === 'string' &&
-        'body' in data && typeof data.body === 'string'
+        data &&
+        typeof data === 'object' &&
+        'title' in data &&
+        typeof data.title === 'string' &&
+        'body' in data &&
+        typeof data.body === 'string'
       ) {
         return { title: data.title, body: data.body }
       }

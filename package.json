@@ -2,16 +2,24 @@
   "name": "briefroom",
   "private": true,
   "packageManager": "pnpm@10.20.0",
-  "engines": { "node": ">=22.18.0" },
+  "engines": {
+    "node": ">=22.18.0"
+  },
   "scripts": {
     "dev": "pnpm --filter @briefroom/web dev",
     "desktop": "pnpm build && pnpm --filter @briefroom/desktop start",
     "build": "pnpm -r run build",
     "typecheck": "tsc --noEmit",
     "test": "pnpm -r run test",
-    "check": "pnpm typecheck && pnpm test && pnpm build"
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm smoke",
+    "prepare": "node packages/quality/install-hooks.mjs",
+    "lint": "biome ci --error-on-warnings .",
+    "format": "biome check --write .",
+    "smoke": "pnpm --filter @briefroom/quality smoke",
+    "install:browser": "pnpm --filter @briefroom/quality install:browser"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.12",
     "typescript": "6.0.3"
   }
 }

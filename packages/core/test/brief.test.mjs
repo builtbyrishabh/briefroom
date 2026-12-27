@@ -1,5 +1,5 @@
-import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { test } from 'node:test'
 import { formatBrief, readBrief } from '@briefroom/core'
 
 test('an absent, malformed or incompatible save opens an empty brief', () => {

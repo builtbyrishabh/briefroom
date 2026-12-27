@@ -35,17 +35,18 @@ export function mountBrief(root: HTMLElement) {
       </section>
     </main>`
 
-  const title = root.querySelector('input')!
-  const body = root.querySelector('textarea')!
-  const download = root.querySelector('button')!
-  const status = root.querySelector('#status')!
-  const count = root.querySelector('#count')!
+  const title = root.querySelector('input')
+  const body = root.querySelector('textarea')
+  const download = root.querySelector('button')
+  const status = root.querySelector('#status')
+  const count = root.querySelector('#count')
+  if (!title || !body || !download || !status || !count) throw new Error('Incomplete editor markup')
   const draft = () => ({ title: title.value, body: body.value })
 
-  function update() {
+  const update = () => {
     const text = formatBrief(draft())
     const words = text ? text.split(/\s+/u).length : 0
-    count.textContent = words === 1 ? '1 word' : words + ' words'
+    count.textContent = words === 1 ? '1 word' : `${words} words`
     download.disabled = !text
   }
 

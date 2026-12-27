@@ -1,0 +1,16 @@
+{
+  "name": "@briefroom/quality",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "smoke": "node --test smoke.test.mjs",
+    "install:browser": "playwright install --only-shell chromium"
+  },
+  "devDependencies": {
+    "@briefroom/desktop": "workspace:*",
+    "@briefroom/web": "workspace:*",
+    "electron": "45.8.2",
+    "playwright": "1.66.1",
+    "vite": "8.4.6"
+  }
+}
