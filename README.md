@@ -43,3 +43,7 @@ The starter supports one local draft per browser profile or desktop installation
 What should happen from the moment I ask for help to the moment I can trust that the work is done?
 
 For example, I ask the Jobs Chief to find suitable openings. I want to see which roles fit, why they fit, and what would go into each application. I should be able to tell which applications are drafts and which have actually been submitted.
+
+## License
+
+Briefroom is licensed under the [Apache License, Version 2.0](LICENSE).

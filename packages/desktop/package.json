@@ -2,6 +2,7 @@
   "name": "@briefroom/desktop",
   "productName": "Briefroom",
   "private": true,
+  "license": "Apache-2.0",
   "type": "module",
   "main": "src/main.mjs",
   "scripts": {
