@@ -1,0 +1,12 @@
+{
+  "name": "@briefroom/core",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "scripts": {
+    "test": "tsx --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.16"
+  }
+}

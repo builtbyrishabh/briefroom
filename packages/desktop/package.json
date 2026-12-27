@@ -1,0 +1,17 @@
+{
+  "name": "@briefroom/desktop",
+  "productName": "Briefroom",
+  "private": true,
+  "type": "module",
+  "main": "src/main.mjs",
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {
+    "@briefroom/web": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "electron": "45.8.2"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "@briefroom/web",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./index.html": "./dist/index.html"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --base=./",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@briefroom/ui": "workspace:*"
+  },
+  "devDependencies": {
+    "vite": "8.4.6"
+  }
+}
