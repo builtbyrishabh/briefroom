@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       upload_web:
-        description: Save the tested web build as a private artifact for seven days
+        description: Save the tested web build as a public artifact for seven days
         type: boolean
         default: false
 
@@ -50,7 +50,9 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Keep the verified web build
-        if: github.event_name == 'workflow_dispatch' && inputs.upload_web
+        if: >-
+          (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+          (github.event_name == 'workflow_dispatch' && inputs.upload_web)
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: briefroom-web-${{ github.sha }}
