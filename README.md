@@ -21,7 +21,7 @@ Open the local URL Vite prints. To launch the desktop version, run `pnpm desktop
 - During development run `pnpm test` for unit tests or `pnpm format` to apply automated fixes.
 - A local install sets up the tracked pre-push hook. It checks a clean snapshot of each outgoing commit tip using the frozen lockfile. Existing custom hooks are preserved. If you already use one, call `.githooks/pre-push` with the push input in your hook.
 - [CI](.github/workflows/ci.yml) repeats the checks on branch pushes and pull requests into main, and checks high or critical dependency advisories. Wait for **Briefroom checks** on the reviewed revision. Client hooks can be bypassed. GitHub branch protection requires a plan that supports private repositories.
-- Successful pushes to main store the tested web build under the commit SHA in Actions for seven days. This does not publish a site or sign a desktop release.
+- Each successful run records SHA-256 checksums of the tested web files in the Actions summary. For a downloadable bundle, open **Actions → CI → Run workflow**, select the revision and enable **Save the tested web build**. This reruns the checks and requests seven days of private artifact storage. Uploads require available GitHub Actions storage. No site is published or desktop release signed.
 - [Contributor instructions](AGENTS.md) describe how agents should scope and verify changes.
 
 ## Packages
