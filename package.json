@@ -17,7 +17,8 @@
     "lint": "biome ci --error-on-warnings .",
     "format": "biome check --write .",
     "smoke": "pnpm --filter @briefroom/quality smoke",
-    "install:browser": "pnpm --filter @briefroom/quality install:browser"
+    "install:browser": "pnpm --filter @briefroom/quality install:browser",
+    "agent": "pnpm --filter @briefroom/engine agent"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.12",

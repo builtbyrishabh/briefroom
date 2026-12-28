@@ -1,0 +1,15 @@
+{
+  "name": "@briefroom/engine",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": "./src/index.ts",
+  "scripts": {
+    "agent": "tsx src/cli.ts",
+    "test": "tsx --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "tsx": "^4.23.16"
+  }
+}

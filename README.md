@@ -14,6 +14,20 @@ pnpm dev
 
 Open the local URL Vite prints. To launch the desktop version, run `pnpm desktop`. It builds the web package and loads the result in Electron. The first desktop launch may download Electron.
 
+## Try the agent engine
+
+The terminal client uses your local [Codex app server](https://developers.openai.com/codex/app-server/). Install the Codex CLI and use `codex login` with ChatGPT. The engine checks the account type and requires a read-only sandbox with manual approval routing. Tested with Codex CLI 0.180.0.
+
+```sh
+pnpm agent --check
+pnpm agent
+pnpm agent --resume <thread-id>
+```
+
+The first command opens a temporary thread without a model turn. The second starts a conversation. Enter one message per line. Ctrl+C during a turn requests an interruption. Use `/exit` to leave. The terminal prints the resume command for that conversation. Normal turns count toward your Codex plan limits. Use the same Codex account and home to resume.
+
+This early version declines permission requests. The read-only sandbox limits local writes. Codex may still have access to files and connected tools through your local configuration. Use a trusted environment with only the integrations you intend to expose.
+
 ## Verification and delivery
 
 `pnpm check` runs Biome lint and formatting checks, TypeScript, unit tests, the production build, and smoke tests in Chromium and Electron. The first run downloads Electron if needed. Linux machines without browser libraries can use `pnpm --filter @briefroom/quality exec playwright install --with-deps --only-shell chromium`.
@@ -31,12 +45,13 @@ Every application and library lives in `packages/`. Dependencies between package
 | Package                     | Responsibility                                    | Depends on   |
 | --------------------------- | ------------------------------------------------- | ------------ |
 | [core](packages/core)       | Read and format a brief                           | —            |
+| [engine](packages/engine)   | Provider sessions and terminal client             | —            |
 | [ui](packages/ui)           | Editor, styles, local persistence and text export | core         |
 | [web](packages/web)         | Browser entry point and Vite build                | ui           |
 | [desktop](packages/desktop) | Electron window running the web build             | web          |
 | [quality](packages/quality) | Client smoke tests and local hook setup           | desktop, web |
 
-The starter supports one local draft per browser profile or desktop installation. Download a text copy to keep it. Web and desktop use separate local storage. There is no backend or agent runtime yet.
+The starter supports one local draft per browser profile or desktop installation. Download a text copy to keep it. Web and desktop use separate local storage. The terminal engine runs separately. Neither editor sends drafts to a provider.
 
 ## First design question
 
